@@ -1,3 +1,4 @@
+
 name: Build Geode Mod
 
 on:
@@ -8,50 +9,17 @@ on:
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        config:
-          # Windows
-          - name: Windows
-            os: windows-latest
-            configure-args: "-DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl"
-
-          # macOS
-          - name: macOS
-            os: macos-latest
-
-          # iOS
-          - name: iOS
-            os: macos-latest
-            target: iOS
-
-          # Android
-          - name: Android32
-            os: ubuntu-latest
-            target: Android32
-
-          - name: Android64
-            os: ubuntu-latest
-            target: Android64
-
-    name: ${{ matrix.config.name }}
-    runs-on: ${{ matrix.config.os }}
+    name: iOS
+    runs-on: macos-latest
 
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Latest CMake
-        uses: jwlawson/actions-setup-cmake@v2
-        with:
-          cmake-version: 'latest'
+      - uses: actions/checkout@v7
 
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
           combine: true
-          target: ${{ matrix.config.target }}
-          configure-args: ${{ matrix.config.configure-args }}
+          target: iOS
 
   package:
     name: Package builds
@@ -62,7 +30,7 @@ jobs:
       - uses: geode-sdk/build-geode-mod/combine@main
         id: build
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: frame_window-universal
+          name: Build Output
           path: ${{ steps.build.outputs.build-output }}
